@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Temporary Account</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        color: #e2e8f0;
+    }
+
+    header {
+        background: #1e293b;
+        padding: 20px;
+        text-align: center;
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    .notice {
+        background: #b91c1c;
+        color: white;
+        text-align: center;
+        padding: 10px;
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    .container {
+        max-width: 1000px;
+        margin: auto;
+        padding: 20px;
+    }
+
+    .card {
+        background: #1e293b;
+        border-radius: 14px;
+        padding: 20px;
+        margin-bottom: 18px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    }
+
+    .account-title {
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    .account-status {
+        color: #94a3b8;
+        font-size: 13px;
+        margin-top: 5px;
+    }
+
+    .balance-label {
+        color: #94a3b8;
+        margin-top: 25px;
+    }
+
+    .balance {
+        font-size: 36px;
+        font-weight: bold;
+        color: #22c55e;
+        margin: 8px 0 20px;
+    }
+
+    .buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    button {
+        border: none;
+        padding: 12px 15px;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+        color: white;
+    }
+
+    button:active {
+        transform: scale(0.97);
+    }
+
+    .add {
+        background: #16a34a;
+    }
+
+    .remove {
+        background: #dc2626;
+    }
+
+    .transfer {
+        background: #2563eb;
+    }
+
+    .withdraw {
+        background: #d97706;
+    }
+
+    h2 {
+        margin-top: 0;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    li {
+        padding: 13px 5px;
+        border-bottom: 1px solid #334155;
+        color: #cbd5e1;
+    }
+
+    li:last-child {
+        border-bottom: none;
+    }
+
+    .empty {
+        color: #94a3b8;
+        text-align: center;
+        padding: 20px;
+    }
+
+    /* Popup */
+
+    .modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.75);
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .modal-content {
+        background: white;
+        color: #111827;
+        width: 100%;
+        max-width: 350px;
+        padding: 25px;
+        border-radius: 15px;
+        text-align: center;
+    }
+
+    .modal-content h2 {
+        margin-top: 0;
+    }
+
+    .modal-content p {
+        color: #4b5563;
+        line-height: 1.5;
+    }
+
+    .close {
+        background: #dc2626;
+        margin-top: 10px;
+        width: 100%;
+    }
+
+    footer {
+        text-align: center;
+        color: #64748b;
+        font-size: 12px;
+        padding: 20px;
+    }
+
+    @media (min-width: 700px) {
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    TEMPORARY ACCOUNT
+</header>
+
+<div class="notice">
+    ⚠ SIMULATED FUNDS — NOT REAL MONEY
+</div>
+
+<div class="container">
+
+    <div class="card">
+
+        <div class="account-title">
+            TEMPORARY ACC
+        </div>
+
+        <div class="account-status">
+            Educational financial interface
+        </div>
+
+        <div class="balance-label">
+            Available Balance
+        </div>
+
+        <div class="balance" id="balance">
+            ₱1,500,000.00
+        </div>
+
+        <div class="buttons">
+
+            <button class="add" onclick="addFunds()">
+                Add Funds
+            </button>
+
+            <button class="remove" onclick="removeFunds()">
+                Remove Funds
+            </button>
+
+            <button class="transfer" onclick="transferFunds()">
+                Transfer
+            </button>
+
+            <button class="withdraw" onclick="openWithdraw()">
+                Withdraw Funds
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="grid">
+
+        <div class="card">
+
+            <h2>Account Information</h2>
+
+            <p>
+                Account Type:
+                <strong>Temporary Account</strong>
+            </p>
+
+            <p>
+                Currency:
+                <strong>PHP</strong>
+            </p>
+
+            <p>
+                Status:
+                <strong>Educational Simulation</strong>
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>Account Activity</h2>
+
+            <p>
+                Current Balance
+            </p>
+
+            <strong id="activityBalance">
+                ₱1,500,000.00
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Transaction History</h2>
+
+        <ul id="transactions"></ul>
+
+    </div>
+
+</div>
+
+
+<footer>
+    TEMPORARY ACC • EDUCATIONAL PROJECT • SIMULATED FUNDS
+</footer>
+
+
+<!-- WITHDRAWAL POPUP -->
+
+<div class="modal" id="withdrawModal">
+
+    <div class="modal-content">
+
+        <h2>Withdrawal Unavailable</h2>
+
+        <p>
+            Please contact Customer Care.
+        </p>
+
+        <p>
+            This temporary account is an educational simulation
+            and does not process real withdrawals.
+        </p>
+
+        <button class="close" onclick="closeWithdraw()">
+            Close
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+let balance = localStorage.getItem("temporaryBalance");
+
+let transactions =
+    JSON.parse(localStorage.getItem("temporaryTransactions"));
+
+
+if (balance === null) {
+
+    balance = 1500000;
+
+    transactions = [
+        "Initial simulated balance: ₱1,500,000.00"
+    ];
+
+    saveData();
+
+} else {
+
+    balance = Number(balance);
+
+    if (!Array.isArray(transactions)) {
+        transactions = [];
+    }
+
+}
+
+
+/* Save information */
+
+function saveData() {
+
+    localStorage.setItem(
+        "temporaryBalance",
+        balance
+    );
+
+    localStorage.setItem(
+        "temporaryTransactions",
+        JSON.stringify(transactions)
+    );
+
+}
+
+
+/* Format Philippine Peso */
+
+function formatPeso(amount) {
+
+    return "₱" + amount.toLocaleString(
+        "en-PH",
+        {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }
+    );
+
+}
+
+
+/* Update the screen */
+
+function updateUI() {
+
+    document.getElementById("balance").innerText =
+        formatPeso(balance);
+
+    document.getElementById("activityBalance").innerText =
+        formatPeso(balance);
+
+
+    const list =
+        document.getElementById("transactions");
+
+    list.innerHTML = "";
+
+
+    if (transactions.length === 0) {
+
+        list.innerHTML =
+            '<div class="empty">No transactions yet.</div>';
+
+        return;
+
+    }
+
+
+    transactions
+        .slice()
+        .reverse()
+        .forEach(function(transaction) {
+
+            const li =
+                document.createElement("li");
+
+            li.innerText = transaction;
+
+            list.appendChild(li);
+
+        });
+
+}
+
+
+/* Add simulated funds */
+
+function addFunds() {
+
+    const input =
+        prompt("Enter amount to ADD:");
+
+    const amount =
+        Number(input);
+
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+
+        alert("Please enter a valid amount.");
+
+        return;
+
+    }
+
+
+    balance += amount;
+
+
+    transactions.push(
+        "Added simulated funds: +" +
+        formatPeso(amount)
+    );
+
+
+    saveData();
+
+    updateUI();
+
+}
+
+
+/* Remove simulated funds */
+
+function removeFunds() {
+
+    const input =
+        prompt("Enter amount to REMOVE:");
+
+    const amount =
+        Number(input);
+
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+
+        alert("Please enter a valid amount.");
+
+        return;
+
+    }
+
+
+    if (amount > balance) {
+
+        alert("Insufficient simulated balance.");
+
+        return;
+
+    }
+
+
+    balance -= amount;
+
+
+    transactions.push(
+        "Removed simulated funds: -" +
+        formatPeso(amount)
+    );
+
+
+    saveData();
+
+    updateUI();
+
+}
+
+
+/* Transfer simulation */
+
+function transferFunds() {
+
+    const input =
+        prompt("Enter amount to TRANSFER:");
+
+    const amount =
+        Number(input);
+
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+
+        alert("Please enter a valid amount.");
+
+        return;
+
+    }
+
+
+    if (amount > balance) {
+
+        alert("Insufficient simulated balance.");
+
+        return;
+
+    }
+
+
+    balance -= amount;
+
+
+    transactions.push(
+        "Simulated transfer: -" +
+        formatPeso(amount)
+    );
+
+
+    saveData();
+
+    updateUI();
+
+}
+
+
+/* Withdrawal popup */
+
+function openWithdraw() {
+
+    document.getElementById(
+        "withdrawModal"
+    ).style.display = "flex";
+
+}
+
+
+function closeWithdraw() {
+
+    document.getElementById(
+        "withdrawModal"
+    ).style.display = "none";
+
+}
+
+
+/* Start the interface */
+
+updateUI();
+
+</script>
+
+</body>
+</html>
